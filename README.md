@@ -255,7 +255,7 @@ modern-data-stack-pipeline
 │       ├── target
 │       └── dbt_project.yml
 │
-├── powerbi
+├── power Bi
 │
 ├── docs
 │
@@ -524,50 +524,6 @@ The project incorporates several engineering best practices:
 - Enterprise-ready warehouse design
 - Maintainable project structure
 - Scalable analytics engineering workflow
-
----
-# Dashboard Preview
-
-The Power BI dashboard provides business users with interactive visualizations for monitoring sales performance, product trends, regional performance, factory analysis, and innovation pipeline metrics.
-
-## Executive Dashboard
-
-> *(Add Screenshot Here)*
-
-```
-docs/dashboard_overview.png
-```
-
----
-
-## Sales Performance Dashboard
-
-> *(Add Screenshot Here)*
-
-```
-docs/dashboard_sales.png
-```
-
----
-
-## Product Analytics Dashboard
-
-> *(Add Screenshot Here)*
-
-```
-docs/dashboard_product.png
-```
-
----
-
-## Innovation Pipeline Dashboard
-
-> *(Add Screenshot Here)*
-
-```
-docs/dashboard_pipeline.png
-```
-
 ---
 
 # dbt Documentation
@@ -819,12 +775,6 @@ If you would like to improve this project:
 2. Create a feature branch
 3. Commit your changes
 4. Open a Pull Request
-
----
-
-# License
-
-This project is licensed under the **MIT License**.
 
 ---
 
