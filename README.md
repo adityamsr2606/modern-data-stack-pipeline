@@ -1,359 +1,636 @@
-# Turbo DataForge
+<div align="center">
 
-Turbo DataForge is a collaborative Python-based ETL (Extract, Transform, Load) pipeline designed to automate the extraction, transformation, and loading of business datasets from Excel workbooks into PostgreSQL.
+# Modern Data Stack Pipeline
 
-The pipeline processes multiple Excel workbooks, converts them into standardized CSV files, performs data cleaning and transformation, and loads the processed datasets into PostgreSQL for centralized storage and analysis.
+### Enterprise-Grade Data Engineering & Analytics Engineering Pipeline
 
-The project follows a modular ETL architecture that separates extraction, transformation, storage, and database loading, making it scalable, maintainable, and suitable for real-world data engineering workflows.
+An end-to-end **Modern Data Stack** built using **Python, PostgreSQL, SSIS, dbt, and Power BI** for scalable ETL, dimensional modeling, analytics engineering, and business intelligence.
 
----
+<p align="center">
 
-# Architecture
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge&logo=python)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue?style=for-the-badge&logo=postgresql)
+![dbt](https://img.shields.io/badge/dbt-1.11-orange?style=for-the-badge&logo=dbt)
+![SSIS](https://img.shields.io/badge/SSIS-Visual%20Studio-purple?style=for-the-badge)
+![Power BI](https://img.shields.io/badge/Power_BI-Business_Intelligence-yellow?style=for-the-badge&logo=powerbi)
+![Git](https://img.shields.io/badge/Git-Version_Control-red?style=for-the-badge&logo=git)
+![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)
 
-Excel Workbooks
-        │
-        ▼
-Workbook Discovery
-        │
-        ▼
-Sheet Extraction
-        │
-        ▼
-Data Transformation
-        │
-        ▼
-CSV Generation
-        │
-        ▼
-CSV Cleaning
-        │
-        ▼
-PostgreSQL Loading
-        │
-        ▼
-Analytics & Reporting
+</p>
+
+</div>
 
 ---
 
-# Project Overview
+# Overview
 
-Turbo DataForge processes multiple business datasets stored in Excel workbooks and automatically loads them into PostgreSQL.
+Modern organizations generate large volumes of operational data from multiple business systems. Converting this raw data into reliable, analytics-ready datasets requires scalable ETL pipelines, standardized data models, automated quality checks, and business intelligence solutions.
 
-The pipeline currently processes four datasets:
+This project demonstrates the implementation of a complete **Modern Data Stack** using industry-standard data engineering and analytics engineering practices.
 
-- DATA
-- GEARBOX
-- Innovation Pipeline
-- Protein Actual
-
-The ETL workflow performs the following operations:
-
-- Automatically discovers Excel workbooks
-- Extracts required worksheets
-- Converts Excel worksheets into CSV files
-- Cleans and standardizes business data
-- Generates meaningful CSV filenames
-- Consolidates DATA and GEARBOX datasets
-- Loads Innovation Pipeline and Protein Actual datasets independently
-- Stores processed data inside PostgreSQL
+The pipeline automates the complete data lifecycle—from ingestion of raw enterprise datasets to dimensional modeling and executive dashboards—using modular, production-inspired architecture.
 
 ---
 
-# ETL Workflow
+# Project Objectives
 
-The ETL pipeline consists of four stages:
-
-1. Extract
-2. Transform
-3. Save
-4. Load
-
----
-
-# 1. Extract
-
-The extraction stage automatically scans the raw data directory and processes every Excel workbook.
-
-The pipeline extracts only the required worksheets.
-
-For Turbo workbooks:
-
-- DATA
-- MBR
-- GEARBOX
-
-For additional business datasets:
-
-- Innovation Pipeline
-- Protein Actual
-
-The extraction module is completely configuration-driven and supports processing multiple workbooks automatically.
+- Build a scalable end-to-end ETL pipeline.
+- Automate data ingestion and transformation.
+- Design an enterprise PostgreSQL data warehouse.
+- Implement layered dbt transformations.
+- Develop analytics-ready dimensional models.
+- Apply automated data quality testing.
+- Create reusable business metrics.
+- Deliver executive dashboards through Power BI.
+- Follow modern analytics engineering best practices.
 
 ---
 
-# 2. Transform
+# Technology Stack
 
-The transformation stage prepares the extracted data for analysis and database loading.
-
-The transformation process includes:
-
-- Cleaning unnecessary rows
-- Cleaning unnecessary columns
-- Standardizing column names
-- Preparing analytical datasets
-- Unpivoting DATA worksheets
-- Preserving GEARBOX datasets
-- Cleaning Product Code values
-- Removing unnecessary quotes
-- Removing embedded line breaks
-- Standardizing CSV formatting
-- Preparing datasets for PostgreSQL loading
-
-The cleaned datasets are stored as CSV files before being loaded into the database.
+| Layer | Technologies |
+|---------|-------------|
+| Programming | Python |
+| Database | PostgreSQL |
+| ETL | Python, SSIS |
+| Analytics Engineering | dbt |
+| Data Modeling | Star Schema |
+| Business Intelligence | Power BI |
+| Version Control | Git & GitHub |
 
 ---
 
-# 3. Save
+# Key Features
 
-Each processed workbook generates its own cleaned folder inside:
+- Enterprise-grade ETL pipeline
+- Automated data ingestion
+- PostgreSQL Data Warehouse
+- SSIS integration pipeline
+- Layered dbt architecture
+- Star schema dimensional modeling
+- Automated data validation
+- Modular SQL transformations
+- Analytics-ready data marts
+- Executive Power BI dashboards
+- Documentation-driven engineering
+- Reusable analytics models
 
-```text
-data/
-└── cleaned_data/
+---
+# Enterprise Architecture
+
+```
+                                   Raw Enterprise Data
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│     Excel Files     CSV Files     Financial Reports     Operational Data     │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+                                     │
+                                     ▼
+                         Python ETL Automation Pipeline
+                     (Extract → Clean → Transform → Load)
+                                     │
+                                     ▼
+                        PostgreSQL Enterprise Data Warehouse
+                                     │
+                                     ▼
+                        SSIS Data Integration & Validation
+                                     │
+                                     ▼
+                          dbt Analytics Engineering Layer
+                                     │
+             ┌───────────────────────┴────────────────────────┐
+             │                                                │
+             ▼                                                ▼
+      Dimension Tables                                  Fact Tables
+             │                                                │
+             └───────────────────────┬────────────────────────┘
+                                     ▼
+                           Power BI Business Dashboard
 ```
 
-Example structure:
+---
 
-```text
-data/
-└── cleaned_data/
-    ├── turbo_atyab_2025/
-    │   ├── turbo_atyab_2025_Data.csv
-    │   └── turbo_atyab_2025_GEARBOX.csv
-    │
-    ├── turbo_atyab_fy_2024/
-    │   ├── turbo_atyab_fy_2024_Data.csv
-    │   └── turbo_atyab_fy_2024_GEARBOX.csv
-    │
-    ├── innovation_pipeline/
-    │   └── innovation_pipeline.csv
-    │
-    ├── protein_actual/
-    │   └── protein_actual.csv
-    │
-    └── ...
+# Data Pipeline Workflow
+
 ```
-
-### Naming Convention
-
-Turbo workbook outputs follow the naming convention:
-
-```text
-<workbook_name>_Data.csv
-<workbook_name>_GEARBOX.csv
+Raw Enterprise Data
+        │
+        ▼
+──────────────────────────────
+      Python ETL Pipeline
+──────────────────────────────
+Extract
+        │
+        ▼
+Data Cleaning
+        │
+        ▼
+Transformation
+        │
+        ▼
+Data Validation
+        │
+        ▼
+PostgreSQL Database
+        │
+        ▼
+SSIS Pipeline
+        │
+        ▼
+dbt Transformations
+        │
+        ▼
+Analytics Warehouse
+        │
+        ▼
+Power BI Dashboards
 ```
-
-Examples:
-
-```text
-turbo_atyab_2025_Data.csv
-turbo_atyab_2025_GEARBOX.csv
-
-turbo_atyab_fy_2024_Data.csv
-turbo_atyab_fy_2024_GEARBOX.csv
-```
-
-Additional datasets retain their original business names:
-
-```text
-innovation_pipeline.csv
-protein_actual.csv
-```
-
-This naming convention improves traceability by allowing every generated file to be immediately associated with its original workbook or business dataset.
 
 ---
 
-# Project Structure
+# dbt Layered Architecture
 
-```text
-turbo-dataforge/
+```
+                        Sources
+                           │
+        ┌──────────────────┼──────────────────┐
+        │                  │                  │
+        ▼                  ▼                  ▼
+     data             gearbox      innovation_pipeline
+                                           │
+                                           ▼
+                                   protein_actual
+
+                           │
+                           ▼
+
+──────────────────────────────────────────────
+           STAGING LAYER
+──────────────────────────────────────────────
+
+stg_data
+
+stg_gearbox
+
+stg_innovation_pipeline
+
+stg_protein_actual
+
+                           │
+                           ▼
+
+──────────────────────────────────────────────
+        INTERMEDIATE LAYER
+──────────────────────────────────────────────
+
+int_sales
+
+int_projects
+
+                           │
+                           ▼
+
+──────────────────────────────────────────────
+          MART LAYER
+──────────────────────────────────────────────
+
+Dimensions
+
+├── dim_product
+
+├── dim_project
+
+├── dim_date
+
+├── dim_factory
+
+└── dim_region
+
+Facts
+
+├── fact_sales
+
+└── fact_projects
+```
+
+---
+
+# Repository Structure
+
+```
+modern-data-stack-pipeline
 │
-├── config/
-│   ├── database.py
-│   └── settings.json
+├── data
+│   ├── raw_data
+│   └── processed_data
 │
-├── data/
-│   ├── raw_data/
-│   └── cleaned_data/
-│
-├── scripts/
+├── python
 │   ├── extract.py
-│   ├── workbook_loader.py
 │   ├── transform.py
-│   ├── save.py
 │   ├── load.py
-│   ├── clean_csvs.py
-│   ├── logger.py
+│   ├── main.py
 │   └── utils.py
 │
-├── main.py
+├── database
+│   ├── schema.sql
+│   └── warehouse_design.sql
+│
+├── ssis
+│   ├── Turbo_ETL_Project.dtproj
+│   └── Packages
+│
+├── dbt
+│   └── turbo_transformations
+│       ├── models
+│       │   ├── staging
+│       │   ├── intermediate
+│       │   └── marts
+│       │
+│       ├── macros
+│       ├── tests
+│       ├── snapshots
+│       ├── analyses
+│       ├── seeds
+│       ├── target
+│       └── dbt_project.yml
+│
+├── powerbi
+│
+├── docs
+│
 ├── requirements.txt
+│
+├── .gitignore
+│
 └── README.md
 ```
 
 ---
 
-# Technologies Used
+# ETL Process
 
-## Programming Language
+### Step 1 — Extract
 
-- Python
+- Read raw enterprise Excel datasets
+- Load operational business reports
+- Import financial and innovation datasets
 
-## Data Processing
+↓
 
-- Pandas
+### Step 2 — Transform
 
-## Database
+- Clean invalid records
+- Standardize data types
+- Normalize column names
+- Remove duplicates
+- Handle missing values
+- Apply business rules
 
-- PostgreSQL
-- SQLAlchemy
-- Psycopg2
-- pgAdmin 4
+↓
 
-## Configuration
+### Step 3 — Load
 
-- JSON
+- Load processed data into PostgreSQL
+- Maintain relational integrity
+- Prepare warehouse-ready tables
 
-## Version Control
+↓
 
-- Git
-- GitHub
+### Step 4 — Analytics Engineering
+
+- Create staging models
+- Build intermediate business models
+- Design star schema dimensions
+- Generate fact tables
+- Execute automated dbt tests
+
+↓
+
+### Step 5 — Business Intelligence
+
+- Build executive dashboards
+- Perform KPI analysis
+- Enable interactive reporting
+- Support business decision-making
+
+---
+# Data Warehouse Design
+
+The analytics warehouse follows a **Star Schema** architecture to optimize analytical queries, simplify reporting, and improve dashboard performance.
+
+The warehouse is organized into **Dimension Tables** that provide descriptive business context and **Fact Tables** that store measurable business metrics.
 
 ---
 
-# Features
+# Star Schema
 
-- Modular ETL architecture
-- Automatic workbook discovery
-- Configuration-driven workflow
-- Excel worksheet extraction
-- Excel-to-CSV conversion
-- Business data transformation
-- Data unpivoting
-- Product Code standardization
-- Automatic CSV cleaning
-- Standardized file naming convention
-- Consolidated DATA table generation
-- Consolidated GEARBOX table generation
-- Dedicated Innovation Pipeline table generation
-- Dedicated Protein Actual table generation
-- Automatic PostgreSQL loading
-- Source file tracking for consolidated datasets
-- Execution logging
-- Scalable folder structure
-- GitHub collaboration support
+```
+                         dim_date
+                             │
+                             │
+                             │
+dim_product ───────── fact_sales ───────── dim_region
+                             │
+                             │
+                             │
+                        dim_factory
 
----
 
-# PostgreSQL Output
-
-After execution, PostgreSQL contains four production-ready tables.
-
-## 1. data
-
-Contains the consolidated records from every processed Turbo DATA workbook.
-
-Each row includes a `source_file` column that identifies the workbook from which the record originated.
-
-Example:
-
-```text
-data
-├── turbo_atyab_2025
-├── turbo_atyab_fy_2023
-├── turbo_atyab_fy_2024
-├── turbo_atyab_bud_2026_finalversion
-├── turbo_data_act_ytd_mar_fc_fy
-└── ...
+                        dim_project
+                             │
+                             │
+                             ▼
+                     fact_projects
 ```
 
 ---
 
-## 2. gearbox
+# Dimension Models
 
-Contains the consolidated records from every processed Turbo GEARBOX workbook.
+### dim_product
 
-Each row includes a `source_file` column for complete traceability.
+Stores standardized product information used across all analytical workloads.
 
-Example:
+| Attribute | Description |
+|------------|-------------|
+| Grain | One row per unique product |
+| Primary Key | product_code |
+| Records | 370 |
 
-```text
-gearbox
-├── turbo_atyab_2025
-├── turbo_atyab_fy_2023
-├── turbo_atyab_fy_2024
-├── turbo_atyab_bud_2026_finalversion
-├── turbo_data_act_ytd_mar_fc_fy
-└── ...
+---
+
+### dim_project
+
+Stores innovation project master data and project attributes.
+
+| Attribute | Description |
+|------------|-------------|
+| Grain | One row per project and source |
+| Primary Key | project_name + project_source |
+| Records | 322 |
+
+---
+
+### dim_date
+
+Provides a reusable calendar dimension for time-based analytics.
+
+| Attribute | Description |
+|------------|-------------|
+| Grain | One row per calendar date |
+| Records | 49 |
+
+---
+
+### dim_region
+
+Stores standardized geographical information.
+
+| Attribute | Description |
+|------------|-------------|
+| Records | 83 |
+
+---
+
+### dim_factory
+
+Stores manufacturing facility information.
+
+| Attribute | Description |
+|------------|-------------|
+| Records | 4 |
+
+---
+
+# Fact Models
+
+## fact_sales
+
+Central fact table containing transactional sales metrics.
+
+### Business Metrics
+
+- Sales Quantity
+- Quantity (Ton)
+- Gross Sales
+- Normal Discount
+- Total Discount
+- Net Sales
+- Gross Profit
+- Gross Profit %
+
+### Grain
+
+One row per product, region, factory, channel and sales month.
+
+### Records
+
+**262,893+**
+
+---
+
+## fact_projects
+
+Stores innovation pipeline and product development metrics.
+
+### Business Metrics
+
+- Expected Revenue (24 Months)
+- Expected Revenue (2026)
+- Actual Monthly Sales
+- Actual Gross Profit
+- Actual Net Profit
+
+### Records
+
+**322**
+
+---
+
+# dbt Models
+
+| Layer | Models |
+|---------|---------|
+| Sources | 4 |
+| Staging | 4 |
+| Intermediate | 2 |
+| Dimensions | 5 |
+| Facts | 2 |
+| Total Models | **13** |
+
+---
+
+# Data Quality
+
+Data quality is enforced using **dbt tests** to ensure consistency, integrity, and reliability across the warehouse.
+
+Implemented validations include:
+
+- Primary Key validation
+- Unique constraint validation
+- Not Null validation
+- Source freshness validation
+- Business rule validation
+- Duplicate detection
+- Referential integrity checks
+
+---
+
+# Project Statistics
+
+| Metric | Value |
+|---------|------:|
+| Source Systems | 4 |
+| dbt Models | 13 |
+| dbt Tests | 15 |
+| Staging Models | 4 |
+| Intermediate Models | 2 |
+| Dimension Tables | 5 |
+| Fact Tables | 2 |
+| Products | 370 |
+| Projects | 322 |
+| Regions | 83 |
+| Factories | 4 |
+| Calendar Dates | 49 |
+| Sales Records | 262,893+ |
+
+---
+
+# Engineering Highlights
+
+- Developed a complete end-to-end Modern Data Stack using Python, PostgreSQL, SSIS, dbt, and Power BI.
+- Designed a layered dbt architecture consisting of staging, intermediate, and mart layers for maintainable SQL transformations.
+- Built a dimensional warehouse using Star Schema principles to improve analytical performance.
+- Standardized product dimensions by consolidating duplicate product descriptions into **370 unique business entities**.
+- Generated analytics-ready fact tables containing over **262K sales records** for reporting and dashboarding.
+- Implemented automated documentation and metadata using dbt.
+- Applied automated data quality testing to ensure consistency and reliability across analytical models.
+- Built reusable SQL models to simplify downstream reporting and business intelligence development.
+
+---
+
+# Performance Optimization
+
+The project incorporates several engineering best practices:
+
+- Modular SQL transformations
+- Layered data architecture
+- Reusable business logic
+- Automated documentation
+- Automated testing
+- Optimized dimensional modeling
+- Clean separation of staging and business logic
+- Enterprise-ready warehouse design
+- Maintainable project structure
+- Scalable analytics engineering workflow
+
+---
+# Dashboard Preview
+
+The Power BI dashboard provides business users with interactive visualizations for monitoring sales performance, product trends, regional performance, factory analysis, and innovation pipeline metrics.
+
+## Executive Dashboard
+
+> *(Add Screenshot Here)*
+
+```
+docs/dashboard_overview.png
 ```
 
 ---
 
-## 3. innovation_pipeline
+## Sales Performance Dashboard
 
-Contains the complete Innovation Pipeline dataset loaded directly into PostgreSQL.
+> *(Add Screenshot Here)*
 
-```text
-innovation_pipeline
+```
+docs/dashboard_sales.png
 ```
 
 ---
 
-## 4. protein_actual
+## Product Analytics Dashboard
 
-Contains the complete Protein Actual dataset loaded directly into PostgreSQL.
+> *(Add Screenshot Here)*
 
-```text
-protein_actual
+```
+docs/dashboard_product.png
 ```
 
 ---
 
-The ETL pipeline creates only these four database tables, ensuring a clean and scalable database design while preserving complete traceability for the consolidated Turbo datasets.
+## Innovation Pipeline Dashboard
+
+> *(Add Screenshot Here)*
+
+```
+docs/dashboard_pipeline.png
+```
 
 ---
 
-# How to Run
+# dbt Documentation
 
-## 1. Clone the Repository
+The project leverages **dbt** to automate analytics engineering workflows and maintain comprehensive project documentation.
+
+Implemented documentation includes:
+
+- Source Documentation
+- Model Documentation
+- Column-Level Documentation
+- Data Lineage Graph
+- Automated Data Quality Tests
+- Metadata Generation
+- Business Logic Documentation
+
+### dbt Lineage Graph
+
+> *(Add Screenshot Here)*
+
+```
+docs/dbt_lineage.png
+```
+
+---
+
+# Installation
+
+## Clone the Repository
 
 ```bash
-git clone https://github.com/adityamsr2606/turbo-dataforge.git
-cd turbo-dataforge
+git clone https://github.com/adityamsr2606/modern-data-stack-pipeline.git
+
+cd modern-data-stack-pipeline
 ```
 
 ---
 
-## 2. Create a Virtual Environment
+## Create Virtual Environment
+
+```bash
+python -m venv .venv
+```
+
+---
+
+## Activate Environment
 
 ### Windows
 
 ```bash
-python -m venv venv
-venv\Scripts\activate
+.venv\Scripts\activate
 ```
 
 ### Linux / macOS
 
 ```bash
-python3 -m venv venv
-source venv/bin/activate
+source .venv/bin/activate
 ```
 
 ---
 
-## 3. Install Dependencies
+## Install Dependencies
 
 ```bash
 pip install -r requirements.txt
@@ -361,202 +638,196 @@ pip install -r requirements.txt
 
 ---
 
-## 4. Configure PostgreSQL
-
-Update your PostgreSQL connection details inside:
-
-```text
-config/database.py
-```
-
-Configure the following fields:
-
-- Database Host
-- Database Port
-- Database Name
-- Username
-- Password
-
----
-
-## 5. Add Source Excel Files
-
-Place all raw Excel workbooks inside:
-
-```text
-data/raw_data/
-```
-
-The pipeline automatically discovers every workbook available in this directory.
-
----
-
-## 6. Execute the Pipeline
-
-Run the ETL pipeline using:
+# Running the Python ETL Pipeline
 
 ```bash
-python main.py
+python python/main.py
 ```
 
-The pipeline automatically performs the following tasks:
+---
 
-1. Discovers Excel workbooks
-2. Extracts required worksheets
-3. Cleans and transforms the data
-4. Converts datasets into CSV files
-5. Cleans generated CSV files
-6. Loads processed datasets into PostgreSQL
+# Running SSIS Package
+
+Execute the SSIS package from Visual Studio or SQL Server Integration Services Catalog.
 
 ---
 
-# Output
+# Running dbt
 
-After successful execution:
+Navigate to the dbt project.
 
-- Cleaned CSV files are generated inside `data/cleaned_data`
-- Turbo workbook outputs follow the naming convention:
-  - `<workbook_name>_Data.csv`
-  - `<workbook_name>_GEARBOX.csv`
-- Additional datasets are exported as:
-  - `innovation_pipeline.csv`
-  - `protein_actual.csv`
-- DATA worksheets are consolidated into the `data` table
-- GEARBOX worksheets are consolidated into the `gearbox` table
-- Innovation Pipeline is loaded into the `innovation_pipeline` table
-- Protein Actual is loaded into the `protein_actual` table
-- Execution progress is displayed through logging
-- Source workbook information is preserved using the `source_file` column for consolidated datasets
+```bash
+cd dbt/turbo_transformations
+```
 
----
+Install dependencies.
 
-# Team Contribution
+```bash
+dbt deps
+```
 
-This project was completed collaboratively, with responsibilities divided across different stages of the ETL pipeline.
+Validate the project.
 
-## Aditya
+```bash
+dbt debug
+```
 
-- Designed the overall ETL architecture
-- Planned the project folder structure
-- Developed the application entry point (`main.py`)
-- Implemented the PostgreSQL loading module (`load.py`)
-- Configured PostgreSQL database connectivity
-- Integrated the complete ETL workflow
-- Implemented consolidated loading for DATA and GEARBOX datasets
-- Implemented dedicated loading for Innovation Pipeline and Protein Actual datasets
-- Added source file tracking using the `source_file` column
-- Updated the cleaned CSV naming convention for improved traceability
-- Validated PostgreSQL tables using SQL queries in pgAdmin 4
-- Managed Git version control, repository setup, collaborator access, branching, commits, and GitHub deployment
-- Performed end-to-end testing and pipeline integration
+Run all models.
 
-## Bhumika
+```bash
+dbt run
+```
 
-- Implemented workbook discovery
-- Developed worksheet extraction logic
-- Contributed to data cleaning and preprocessing
-- Implemented transformation logic
-- Assisted in generating standardized CSV outputs
-- Contributed to the modular ETL implementation
-- Assisted in validating processed datasets before database loading
+Run tests.
+
+```bash
+dbt test
+```
+
+Generate documentation.
+
+```bash
+dbt docs generate
+```
+
+Launch documentation.
+
+```bash
+dbt docs serve
+```
 
 ---
 
-# Future Improvements
+# Project Workflow
 
-The current implementation provides a complete ETL workflow for processing multiple business datasets. Future enhancements can further improve scalability, maintainability, and production readiness.
+```
+Extract
+   │
+   ▼
+Transform
+   │
+   ▼
+Load
+   │
+   ▼
+PostgreSQL
+   │
+   ▼
+SSIS
+   │
+   ▼
+dbt
+   │
+   ▼
+Star Schema
+   │
+   ▼
+Power BI
+```
 
-## Planned Enhancements
+---
 
-### Database
+# Future Enhancements
 
-- Incremental data loading
-- Automatic schema evolution
-- Database indexing for faster queries
-- Data versioning
-- Partitioned tables for large datasets
-
-### ETL Pipeline
-
-- Environment variable support for database credentials
-- Automated data validation
-- Data quality reporting
-- Exception handling and retry mechanisms
-- Parallel processing for multiple workbooks
-- Configurable transformation rules
-- Duplicate record detection
-- Automated backup of processed datasets
-
-### Automation
-
-- Pipeline scheduling using Windows Task Scheduler or Cron
-- Apache Airflow integration
-- Automated notifications on pipeline completion
-- Automated log archival
-
-### Deployment
-
+- CI/CD using GitHub Actions
 - Docker containerization
-- Docker Compose support
-- Cloud PostgreSQL integration
-- AWS deployment
-- Azure deployment
-- CI/CD pipeline using GitHub Actions
-
-### Monitoring
-
-- Pipeline execution metrics
-- Performance monitoring
-- Database load statistics
-- ETL execution dashboard
-
-### Reporting
-
-- Power BI integration
-- Tableau integration
-- Automated business reports
-- Interactive dashboards connected directly to PostgreSQL
+- Apache Airflow orchestration
+- Incremental dbt models
+- Snapshot implementation
+- Data observability
+- Great Expectations integration
+- Snowflake migration
+- Azure Data Factory integration
+- Cloud deployment
+- Real-time streaming pipeline
+- Automated monitoring dashboards
 
 ---
 
-# Repository
+# Skills Demonstrated
+
+### Data Engineering
+
+- Python ETL
+- PostgreSQL
+- SSIS
+- SQL
+- Data Warehousing
+
+### Analytics Engineering
+
+- dbt
+- Star Schema
+- Data Modeling
+- Data Quality
+- Data Documentation
+
+### Business Intelligence
+
+- Power BI
+- KPI Development
+- Dashboard Design
+- Business Reporting
+
+### Software Engineering
+
+- Git
+- GitHub
+- Modular Architecture
+- Documentation
+- Version Control
+
+---
+
+# Repository Statistics
 
 ```
-Turbo DataForge
-│
-├── Modular Python ETL Pipeline
-├── PostgreSQL Integration
-├── Automated Excel Processing
-├── CSV Standardization
-├── Multi-Dataset Processing
-├── Data Cleaning
-├── Source File Tracking
-└── GitHub Collaboration
+Language        : Python + SQL
+
+Architecture    : Modern Data Stack
+
+Warehouse       : PostgreSQL
+
+Transformation  : dbt
+
+Visualization   : Power BI
+
+Data Models     : 13
+
+Dimension Tables: 5
+
+Fact Tables     : 2
+
+Tests           : 15
+
+Sales Records   : 262,893+
+
+Products        : 370
+
+Projects        : 322
 ```
 
 ---
 
-# Contributors
+# Contributing
 
-| Name | Role |
-|------|------|
-| Aditya | Project Architecture, PostgreSQL Integration, ETL Pipeline Integration, Database Loading, GitHub Management |
-| Bhumika | Data Extraction, Transformation, CSV Generation, Data Processing |
+Contributions, suggestions, and improvements are welcome.
 
----
+If you would like to improve this project:
 
-# Acknowledgements
-
-This project was developed as a collaborative data engineering project to demonstrate industry-standard ETL practices using Python and PostgreSQL.
-
-The implementation focuses on modular software design, automated data processing, standardized file generation, and scalable database loading suitable for analytical workflows.
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a Pull Request
 
 ---
 
 # License
 
-This project is intended for educational and portfolio purposes.
+This project is licensed under the **MIT License**.
 
-The datasets used in this repository remain the property of their respective owners and are used solely for demonstrating ETL concepts and data engineering workflows.
+---
 
-Unauthorized commercial use of proprietary datasets is not permitted.
+# Author
+
+## Aditya Mohan Srivastava
