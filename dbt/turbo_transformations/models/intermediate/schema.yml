@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: int_sales
+    description: >
+      Intermediate sales model that standardizes transactional sales records
+      from the staging layer and derives business metrics required for
+      downstream dimensional models and fact tables.
+
+      Grain:
+      One row represents a single product sale for a specific date, channel,
+      factory, and region.
+
+      This model serves as the primary business-ready sales dataset used by
+      dimensional models including dim_product, dim_date, and fact_sales.
+
+    columns:
+
+      - name: sale_date
+        description: Date on which the sale occurred.
+
+      - name: year
+        description: Calendar year extracted from the sale date.
+
+      - name: month
+        description: Calendar month abbreviation.
+
+      - name: quarter
+        description: Calendar quarter.
+
+      - name: product_code
+        description: Unique identifier of the product.
+        tests:
+          - not_null
+
+      - name: product_description
+        description: Business description of the product.
+
+      - name: brand
+        description: Brand associated with the product.
+
+      - name: category
+        description: Primary product category.
+
+      - name: sub_category
+        description: Product subcategory.
+
+      - name: channel
+        description: Sales channel through which the product was sold.
+
+      - name: channel_group
+        description: Higher-level grouping of sales channels.
+
+      - name: region
+        description: Sales region.
+
+      - name: factory
+        description: Manufacturing facility supplying the product.
+
+      - name: sales_qty
+        description: Quantity of units sold.
+
+      - name: qty_ton
+        description: Quantity sold measured in metric tons.
+
+      - name: gross_sales
+        description: Gross sales value before discounts.
+
+      - name: normal_discount
+        description: Standard commercial discount applied.
+
+      - name: total_discount
+        description: Total discount applied to the transaction.
+
+      - name: nsv
+        description: Net Sales Value reported by the source system.
+
+      - name: gp
+        description: Gross profit amount.
+
+      - name: gp_percent
+        description: Gross profit percentage.
+
+      - name: net_sales
+        description: Net sales calculated as Gross Sales minus Total Discount.

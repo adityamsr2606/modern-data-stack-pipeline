@@ -1,0 +1,142 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: >
+      Product dimension containing one unique record for each product available
+      across the enterprise sales ecosystem.
+
+      Business Purpose:
+      Provides standardized product attributes for reporting, dashboarding,
+      and analytical workloads.
+
+      Grain:
+      One row per unique product_code.
+
+      Primary Key:
+      product_code
+
+      Source:
+      int_sales
+
+      Downstream Consumers:
+      - fact_sales
+      - Business Intelligence dashboards
+      - Product performance reporting
+      - Revenue analysis
+
+    columns:
+      - name: product_code
+        description: Unique identifier assigned to each product.
+        tests:
+          - unique
+          - not_null
+
+      - name: product_description
+        description: Official business description of the product.
+
+      - name: brand
+        description: Brand under which the product is marketed.
+
+      - name: category
+        description: Primary product category.
+
+      - name: sub_category
+        description: Detailed product classification within the category.
+
+  - name: dim_project
+    description: >
+      Project dimension containing the master list of innovation and product
+      development initiatives across the organization.
+
+      Business Purpose:
+      Provides standardized project attributes for analytics, financial
+      reporting, innovation tracking, and performance measurement.
+
+      Grain:
+      One row represents a unique project from a specific source system.
+
+      Primary Key:
+      Composite business key:
+      (project_name, project_source)
+
+      Source:
+      int_projects
+
+      Downstream Consumers:
+      - fact_projects
+      - Executive dashboards
+      - Innovation portfolio reporting
+      - Product launch analytics
+
+    columns:
+      - name: project_name
+        description: Business name of the project.
+        tests:
+          - not_null
+
+      - name: product_code
+        description: Product code associated with the project.
+
+      - name: company
+        description: Company responsible for the project.
+
+      - name: business_unit
+        description: Business unit responsible for managing the project.
+
+      - name: brand
+        description: Brand associated with the project.
+
+      - name: category
+        description: Product category associated with the project.
+
+      - name: pipeline
+        description: Innovation or product development pipeline classification.
+
+      - name: project_source
+        description: >
+          Source system from which the project originates.
+          Typical values include Innovation Pipeline and Protein Actual.
+        tests:
+          - not_null
+
+  - name: dim_date
+    description: >
+      Calendar dimension providing standardized date attributes for time-based
+      reporting and analytics.
+
+      Business Purpose:
+      Enables consistent reporting, filtering, aggregation, and trend analysis
+      across all fact tables.
+
+      Grain:
+      One row per calendar date.
+
+      Primary Key:
+      date
+
+      Source:
+      int_sales
+
+      Downstream Consumers:
+      - fact_sales
+      - fact_projects
+      - Executive dashboards
+      - Time-series reporting
+      - KPI trend analysis
+
+    columns:
+      - name: date
+        description: Calendar date used as the primary key of the date dimension.
+        tests:
+          - unique
+          - not_null
+
+      - name: year
+        description: Four-digit calendar year.
+
+      - name: month
+        description: Three-letter month abbreviation (Jan, Feb, Mar, etc.).
+
+      - name: quarter
+        description: Calendar quarter (Q1, Q2, Q3, Q4).

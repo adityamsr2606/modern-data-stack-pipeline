@@ -1,0 +1,55 @@
+version: 2
+
+sources:
+  - name: turbo_db
+    description: >
+      Primary PostgreSQL database for the Turbo Manufacturing Analytics Platform.
+      This database contains raw operational datasets extracted from ERP and
+      business reporting systems. These source tables serve as the foundation
+      for all downstream transformations, dimensional models, and analytical
+      reporting within the dbt project.
+
+    database: turbo_db
+    schema: public
+
+    tables:
+      - name: data
+        description: >
+          Raw monthly sales transaction dataset containing product-level sales,
+          revenue, discounts, profitability metrics, sales channels, factories,
+          regional information, and product hierarchy. This table is the primary
+          source for sales analytics.
+
+        meta:
+          owner: Analytics Engineering
+          domain: Sales
+
+      - name: gearbox
+        description: >
+          Financial ledger dataset containing account balances, monthly activity,
+          beginning balances, ending balances, business units, and factory-level
+          financial information. Used for financial reporting and reconciliation.
+
+        meta:
+          owner: Analytics Engineering
+          domain: Finance
+
+      - name: innovation_pipeline
+        description: >
+          Innovation portfolio dataset containing new product development projects,
+          launch timelines, expected revenues, risk assessments, project ownership,
+          and business status tracking.
+
+        meta:
+          owner: Analytics Engineering
+          domain: Innovation
+
+      - name: protein_actual
+        description: >
+          Performance tracking dataset for innovation projects containing target
+          versus actual sales, gross profit, net profit, sales volume, and other
+          business KPIs used to evaluate project performance after launch.
+
+        meta:
+          owner: Analytics Engineering
+          domain: Performance

@@ -1,0 +1,281 @@
+version: 2
+
+models:
+
+  - name: stg_data
+    description: >
+      Staging model for the raw sales dataset. This model cleans and standardizes
+      transactional sales records by removing invalid rows, converting data types,
+      and renaming columns to follow consistent business naming conventions.
+      It serves as the primary source for downstream sales transformations.
+
+    columns:
+      - name: sale_date
+        description: Date on which the sales transaction occurred.
+        tests:
+          - not_null
+
+      - name: product_code
+        description: Unique identifier assigned to each product.
+        tests:
+          - not_null
+
+      - name: product_description
+        description: Business description of the product.
+
+      - name: brand
+        description: Brand associated with the product.
+
+      - name: category
+        description: Primary product category.
+
+      - name: sub_category
+        description: Secondary product classification.
+
+      - name: channel
+        description: Sales channel through which the transaction occurred.
+
+      - name: channel_group
+        description: Higher-level grouping of sales channels.
+
+      - name: region
+        description: Geographic sales region.
+
+      - name: factory
+        description: Manufacturing facility responsible for the product.
+
+      - name: sales_qty
+        description: Quantity of products sold.
+
+      - name: qty_ton
+        description: Quantity sold measured in metric tons.
+
+      - name: gross_sales
+        description: Gross sales value before discounts.
+
+      - name: normal_discount
+        description: Standard discount applied to the transaction.
+
+      - name: total_discount
+        description: Total discount applied to the transaction.
+
+      - name: nsv
+        description: Net Sales Value after all discounts.
+
+      - name: gp
+        description: Gross Profit generated from the transaction.
+
+      - name: gp_percent
+        description: Gross Profit percentage.
+
+      - name: source_file
+        description: Source file from which the record was ingested.
+
+
+  - name: stg_gearbox
+    description: >
+      Staging model for financial ledger transactions. Cleans raw accounting
+      records, standardizes numeric and date fields, and prepares financial
+      data for analytical reporting.
+
+    columns:
+      - name: transaction_date
+        description: Date of the financial transaction.
+        tests:
+          - not_null
+
+      - name: account
+        description: General ledger account associated with the transaction.
+        tests:
+          - not_null
+
+      - name: description
+        description: Description of the financial transaction.
+
+      - name: beginning_balance
+        description: Opening account balance before the transaction.
+
+      - name: activity
+        description: Transaction amount recorded during the accounting period.
+
+      - name: ending_balance
+        description: Closing account balance after the transaction.
+
+      - name: month
+        description: Month corresponding to the transaction.
+
+      - name: quarter
+        description: Fiscal quarter corresponding to the transaction.
+
+      - name: year
+        description: Fiscal year corresponding to the transaction.
+
+      - name: factory
+        description: Manufacturing facility associated with the transaction.
+
+      - name: business_unit
+        description: Business unit responsible for the transaction.
+
+      - name: source_file
+        description: Source file from which the record was ingested.
+
+
+  - name: stg_innovation_pipeline
+    description: >
+      Staging model containing innovation and product development projects.
+      Standardizes project metadata, business ownership, timelines, financial
+      forecasts, and project status information.
+
+    columns:
+      - name: project_name
+        description: Name of the innovation project.
+        tests:
+          - not_null
+
+      - name: short_description
+        description: Brief description of the project.
+
+      - name: category
+        description: Product category.
+
+      - name: brand
+        description: Product brand.
+
+      - name: company
+        description: Company responsible for the project.
+
+      - name: business_unit
+        description: Business unit leading the project.
+
+      - name: product_code
+        description: Product identifier associated with the project.
+
+      - name: project_leader
+        description: Individual leading the project.
+
+      - name: project_sponsor
+        description: Executive sponsor responsible for the project.
+
+      - name: start_date
+        description: Official project start date.
+
+      - name: launch_date
+        description: Planned product launch date.
+
+      - name: pipeline
+        description: Innovation pipeline classification.
+
+      - name: innovation_segmentation
+        description: Innovation segmentation category.
+
+      - name: typology
+        description: Innovation project typology.
+
+      - name: expected_revenue_24m
+        description: Expected revenue over the first 24 months.
+
+      - name: total_risk_score
+        description: Overall project risk score.
+
+      - name: total_impact_score
+        description: Overall project impact score.
+
+      - name: overall_project_status
+        description: Overall project execution status.
+
+      - name: rag_status
+        description: Red-Amber-Green project health indicator.
+
+      - name: created_at
+        description: Timestamp when the project record was created.
+
+      - name: modified_at
+        description: Timestamp of the latest modification.
+
+      - name: modified_by
+        description: User who last modified the project record.
+
+
+  - name: stg_protein_actual
+    description: >
+      Staging model containing actual financial and operational performance
+      metrics for protein-related projects. Standardizes revenue, profitability,
+      sales volume, and performance indicators for downstream analytics.
+
+    columns:
+      - name: project_name
+        description: Name of the project.
+        tests:
+          - not_null
+
+      - name: product_code
+        description: Product identifier associated with the project.
+
+      - name: company
+        description: Company responsible for the project.
+
+      - name: business_unit
+        description: Business unit responsible for the project.
+
+      - name: brand
+        description: Product brand.
+
+      - name: category
+        description: Product category.
+
+      - name: launch_date
+        description: Product launch date.
+
+      - name: pipeline
+        description: Innovation pipeline classification.
+
+      - name: expected_revenue_24m
+        description: Expected revenue over the first 24 months.
+
+      - name: target_monthly_sales
+        description: Planned monthly net sales target.
+
+      - name: actual_monthly_sales
+        description: Actual monthly net sales achieved.
+
+      - name: target_monthly_volume
+        description: Planned monthly sales volume.
+
+      - name: actual_monthly_volume
+        description: Actual monthly sales volume achieved.
+
+      - name: target_gp
+        description: Planned monthly gross profit.
+
+      - name: actual_gp
+        description: Actual monthly gross profit.
+
+      - name: target_np
+        description: Planned monthly net profit.
+
+      - name: actual_np
+        description: Actual monthly net profit.
+
+      - name: ytd_target_sales
+        description: Year-to-date planned net sales.
+
+      - name: ytd_actual_sales
+        description: Year-to-date actual net sales.
+
+      - name: ytd_target_gp
+        description: Year-to-date planned gross profit.
+
+      - name: ytd_actual_gp
+        description: Year-to-date actual gross profit.
+
+      - name: ytd_target_np
+        description: Year-to-date planned net profit.
+
+      - name: ytd_actual_np
+        description: Year-to-date actual net profit.
+
+      - name: modified_at
+        description: Timestamp of the latest record modification.
+
+      - name: modified_by
+        description: User who last modified the record.
